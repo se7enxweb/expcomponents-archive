@@ -38,6 +38,10 @@
  *           and sticky bits from the archive. Defaults to false: the bits are
  *           removed, so that extracting an archive cannot create setuid
  *           programs.
+ * @property bool $extractSpecialFiles
+ *           Whether extracting creates device (block and character) and
+ *           FIFO entries from the archive. Defaults to false: such entries
+ *           are refused on extraction.
  * @property bool $skipUnsafeEntries
  *           Whether extracting skips entries that would be written outside of
  *           the target directory (an absolute path, a ".." component, a
@@ -66,6 +70,7 @@ class ezcArchiveOptions extends ezcBaseOptions
         $this->extractCallback = null;
         $this->preserveSpecialPermissions = false;
         $this->skipUnsafeEntries = false;
+        $this->extractSpecialFiles = false;
 
         parent::__construct( $options );
     }
@@ -88,6 +93,7 @@ class ezcArchiveOptions extends ezcBaseOptions
             case 'readOnly':
             case 'preserveSpecialPermissions':
             case 'skipUnsafeEntries':
+            case 'extractSpecialFiles':
                 if ( !is_bool( $value ) )
                 {
                     throw new ezcBaseValueException( $name, $value, 'bool' );
