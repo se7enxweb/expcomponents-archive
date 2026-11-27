@@ -1,3 +1,18 @@
+1.5.5 - [unreleased]
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: Extracting a tar or zip archive refuses character device, block
+  device and FIFO entries with an ezcArchiveValueException (or skips them
+  with skipUnsafeEntries). The new option ezcArchiveOptions::$extractSpecialFiles
+  (default false) restores the old behaviour of creating them.
+- Fixed: ZIP entries whose inflated size differs from the size declared in
+  their header are refused with an ezcArchiveChecksumException before
+  anything is written.
+- Fixed: ZIP archives now receive the options passed to ezcArchive::open()
+  (skipUnsafeEntries, extractCallback and the others); before, they ran with
+  the default options.
+
+
 1.5.4 - Wednesday 25 November 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

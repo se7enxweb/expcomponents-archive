@@ -89,6 +89,19 @@ preserved. The following example shows that:
 .. include:: tutorial_read_only.php
    :literal:
 
+Special entries
+---------------
+
+Character devices, block devices and FIFOs in an archive are refused by
+default: extracting such an entry throws an ezcArchiveValueException. Set the
+option extractSpecialFiles of ezcArchiveOptions (default false) to true to
+create them again. With the option skipUnsafeEntries set, these entries are
+skipped instead of throwing.
+
+ZIP entries are held to the size their header declares. If an entry inflates
+to a different size, an ezcArchiveChecksumException is thrown before anything
+is written.
+
 
 Appending files to an archive
 -----------------------------
