@@ -306,7 +306,9 @@ abstract class ezcArchive implements Iterator
         if ( $type == self::ZIP )
         {
             $af = new ezcArchiveCharacterFile( $archiveName, true, $options->readOnly );
-            return self::getZipInstance( $af );
+            $instance = self::getZipInstance( $af );
+            $instance->options = $options;
+            return $instance;
         }
 
         $af = new ezcArchiveBlockFile( $archiveName, true, 512, $options->readOnly );

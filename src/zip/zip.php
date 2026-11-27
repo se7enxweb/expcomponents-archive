@@ -363,18 +363,30 @@ class ezcArchiveZip extends ezcArchive implements Iterator
         }
         */
 
-        if ( $data )
+        $declared = $header->uncompressedSize;
+        if ( !is_string( $data ) )
+        {
+            // An empty entry reads as nothing.
+            $data = "";
+        }
+        if ( $data !== "" )
         {
             switch ( $header->compressionMethod )
             {
                 case 8:
-                    $data = gzinflate( $data );
-                    break;    // Evil, memory consuming.
+                    // Inflate at most one byte more than declared, so a lying header cannot exhaust memory.
+                    $data = @gzinflate( $data, $declared + 1 );
+                    break;
 
                 case 12:
                     $data = bzdecompress( $data );
                     break;
             }
+        }
+
+        if ( !is_string( $data ) || strlen( $data ) !== $declared )
+        {
+            throw new ezcArchiveChecksumException( $writeTo );
         }
 
         if ( strcmp( sprintf( "%u", crc32( $data ) ), sprintf( "%u", $header->crc & 0xffffffff ) ) == 0 )
