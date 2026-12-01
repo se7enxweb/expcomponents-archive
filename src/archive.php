@@ -306,7 +306,9 @@ abstract class ezcArchive implements Iterator
         if ( $type == self::ZIP )
         {
             $af = new ezcArchiveCharacterFile( $archiveName, true, $options->readOnly );
-            return self::getZipInstance( $af );
+            $instance = self::getZipInstance( $af );
+            $instance->options = $options;
+            return $instance;
         }
 
         $af = new ezcArchiveBlockFile( $archiveName, true, 512, $options->readOnly );
@@ -524,6 +526,12 @@ abstract class ezcArchive implements Iterator
         {
             $this->checkRelativePath( $entry->getPath(), $isWindows );
             $this->checkParentDirectory( $fileName, $target, $entry->getPath() );
+
+            // Devices and FIFOs only on request.
+            if ( in_array( $type, array( ezcArchiveEntry::IS_CHARACTER_DEVICE, ezcArchiveEntry::IS_BLOCK_DEVICE, ezcArchiveEntry::IS_FIFO ) ) && !( $this->options && $this->options->extractSpecialFiles ) )
+            {
+                throw new ezcArchiveValueException( $entry->getPath(), "a file, directory or link entry" );
+            }
 
             if ( $type == ezcArchiveEntry::IS_LINK )
             {

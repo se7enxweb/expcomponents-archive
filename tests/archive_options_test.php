@@ -79,6 +79,42 @@ class ezcArchiveOptionsTest extends ezcTestCase
         }
     }
 
+    public function testExtractSpecialFiles()
+    {
+        $options = new ezcArchiveOptions;
+        self::assertFalse( $options->extractSpecialFiles );
+        $options->extractSpecialFiles = true;
+        self::assertTrue( $options->extractSpecialFiles );
+    }
+
+    public function testExtractSpecialFilesWrongString()
+    {
+        try
+        {
+            $options = new ezcArchiveOptions;
+            $options->extractSpecialFiles = "yes";
+            self::fail( 'Expected exception not thrown' );
+        }
+        catch ( ezcBaseValueException $e )
+        {
+            self::assertEquals( "The value 'yes' that you were trying to assign to setting 'extractSpecialFiles' is invalid. Allowed values are: bool.", $e->getMessage() );
+        }
+    }
+
+    public function testExtractSpecialFilesWrongInt()
+    {
+        try
+        {
+            $options = new ezcArchiveOptions;
+            $options->extractSpecialFiles = 1;
+            self::fail( 'Expected exception not thrown' );
+        }
+        catch ( ezcBaseValueException $e )
+        {
+            self::assertEquals( "The value '1' that you were trying to assign to setting 'extractSpecialFiles' is invalid. Allowed values are: bool.", $e->getMessage() );
+        }
+    }
+
     public function testSkipUnsafeEntries()
     {
         $options = new ezcArchiveOptions;

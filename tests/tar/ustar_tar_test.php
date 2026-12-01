@@ -169,6 +169,7 @@ class ezcArchiveUstarTarTest extends ezcArchiveV7TarTest // Extend the V7 tests 
 
         $bf = new ezcArchiveBlockFile( $dir . "/tar_ustar_character_device.tar" );
         $archive = ezcArchive::getTarInstance( $bf, $this->tarMimeFormat );
+        $archive->setOptions( new ezcArchiveOptions( array( "extractSpecialFiles" => true ) ) );
 
         $archive->extractCurrent( $dir );
 
@@ -187,6 +188,7 @@ class ezcArchiveUstarTarTest extends ezcArchiveV7TarTest // Extend the V7 tests 
 
         $bf = new ezcArchiveBlockFile( $dir . "/tar_ustar_fifo.tar" );
         $archive = ezcArchive::getTarInstance( $bf, $this->tarMimeFormat );
+        $archive->setOptions( new ezcArchiveOptions( array( "extractSpecialFiles" => true ) ) );
 
         $archive->extractCurrent( $dir );
 
